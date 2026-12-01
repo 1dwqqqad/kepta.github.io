@@ -9,7 +9,9 @@ layout: default
 [English](#en)
 
 **Действует с:** 15 ноября 2026
+
 **Разработчик:** Aleksei Vlasov
+
 **Почта для вопросов:** [keptatodo@gmail.com](mailto:keptatodo@gmail.com)
 
 KepKep — приложение для быстрых записей: задач, заметок и списков. Эта страница описывает, какие данные приложение
@@ -115,7 +117,9 @@ KepKep не предназначено специально для детей и
 # KepKep — Privacy Policy {#en}
 
 **Effective:** November 15, 2026
+
 **Developer:** Aleksei Vlasov
+
 **Contact:** [keptatodo@gmail.com](mailto:keptatodo@gmail.com)
 
 KepKep is an app for quick capture of tasks, notes and lists. This page explains what data the app stores, what it sends
