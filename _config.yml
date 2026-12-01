@@ -1,0 +1,6 @@
+# Сайт KepKep на GitHub Pages (kepkep.app). Исходники — docs/site/ и docs/legal/privacy-policy.md в репозитории
+# приложения; публикацию собирает tools/site/assemble.py (docs/tasks/site.md).
+#
+# Папку с точкой Jekyll не публикует — а .well-known/assetlinks.json нужен проверке App Link. Не .nojekyll: он выключил бы
+# Jekyll, и политика (privacy/index.md) перестала бы быть страницей.
+include: [".well-known"]

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.waterroute.kepta",
+      "sha256_cert_fingerprints": ["8C:B5:5E:EA:B3:78:55:8F:B6:CF:08:B9:A4:56:69:24:8F:E4:6B:60:60:0B:98:95:1E:14:26:27:DA:03:45:50"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.waterroute.kepta.debug",
+      "sha256_cert_fingerprints": ["8C:B5:5E:EA:B3:78:55:8F:B6:CF:08:B9:A4:56:69:24:8F:E4:6B:60:60:0B:98:95:1E:14:26:27:DA:03:45:50"]
+    }
+  }
+]

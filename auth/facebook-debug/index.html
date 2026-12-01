@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  Страница возврата входа через Facebook — ОТЛАДОЧНАЯ сборка KepKep (решение владельца 1 декабря 2026,
+  docs/tasks/facebook-sign-in.md). Облако возвращает вход на https://kepkep.app/auth/facebook-debug?code=…; этот адрес — App Link
+  приложения (autoVerify, .well-known/assetlinks.json), и обычно его берёт приложение, а страница не открывается вовсе.
+
+  Страница видна, когда браузер ссылку приложению не отдал: переход случился без касания (Facebook помнит согласие и
+  возвращает сразу), проверка домена не прошла, или приложения на телефоне нет. Кнопка «Вернуться в KepKep» — касание,
+  и ведёт она не на тот же адрес (браузер не отдаёт приложению ссылку на тот домен, где стоит страница), а намерением
+  intent:// с пакетом сборки: адрес берёт только KepKep, чужое приложение — нет. Ошибку облака, пришедшую во фрагменте,
+  страница переносит в запрос: фрагмент намерению не передать.
+
+  Выпускная — тот же файл с пакетом без «.debug»: auth/facebook/index.html. Ключей и адресов облака здесь нет.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KepKep</title>
+<style>
+  :root { --bg: #f4f4f2; --card: #ffffff; --t1: #1d1d1b; --t2: #5d5d58; --line: #e3e3df; --accent: #2f6f5e; --accent-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141413; --card: #1f1f1d; --t1: #ecece8; --t2: #a6a6a0; --line: #33332f; --accent: #7cc4ae; --accent-fg: #0e1a16; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 12px; color: var(--t2); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; margin: 20px 0; }
+  a.main { display: inline-block; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 12px 20px;
+    min-height: 48px; background: var(--accent); color: var(--accent-fg); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <div class="card">
+    <p id="say"></p>
+    <a class="main" id="back" href="#" hidden></a>
+  </div>
+</main>
+<script>
+(function () {
+  var PKG = 'org.waterroute.kepta.debug';
+  // Хост и путь — константами адреса возврата сборки (BuildConfig.SIGN_IN_RETURN), а не location: GitHub Pages отвечает на
+  // путь каталога переадресацией на него же с косой чертой в конце, и намерение с таким путём фильтр окна возврата не
+  // берёт (находка android-auditor 1 декабря 2026, Д1).
+  var HOST = 'kepkep.app';
+  var PATH = '/auth/facebook-debug';
+  var WORDS = {
+    ru: {
+      title: 'Вход через Facebook',
+      back: 'Вернуться в KepKep',
+      done: 'Нажмите, чтобы вернуться в KepKep и закончить вход.',
+      failed: 'Войти не вышло. Вернитесь в KepKep — там можно попробовать снова.',
+      none: 'Эта страница возвращает вход через Facebook в приложение KepKep. Откройте KepKep на телефоне.'
+    },
+    en: {
+      title: 'Sign in with Facebook',
+      back: 'Back to KepKep',
+      done: 'Tap to return to KepKep and finish signing in.',
+      failed: 'Couldn’t sign in. Go back to KepKep to try again.',
+      none: 'This page returns a Facebook sign-in to the KepKep app. Open KepKep on your phone.'
+    }
+  };
+  var lang = (navigator.language || 'en').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+  var w = WORDS[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('title').textContent = w.title;
+
+  var query = location.search.replace(/^\?/, '');
+  var fragment = location.hash.replace(/^#/, '');
+  var all = [query, fragment].filter(Boolean).join('&');
+  var params = new URLSearchParams(all);
+  var say = document.getElementById('say');
+  if (!params.has('code') && !params.has('error')) {
+    say.textContent = w.none;
+    return;
+  }
+  say.textContent = params.has('error') ? w.failed : w.done;
+  var back = document.getElementById('back');
+  back.textContent = w.back;
+  // Запрос — заново собранный URLSearchParams: «#» и «;» в нём закодированы, и подложенный во фрагмент «#Intent;…» не
+  // подменит пакет намерения.
+  back.href = 'intent://' + HOST + PATH + '?' + params.toString() +
+    '#Intent;scheme=https;package=' + PKG + ';end';
+  back.hidden = false;
+})();
+</script>
+</body>
+</html>

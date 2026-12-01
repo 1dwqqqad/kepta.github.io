@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KepKep</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #f4f4f2; --t1: #1d1d1b; --t2: #5d5d58; --accent: #2f6f5e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141413; --t1: #ecece8; --t2: #a6a6a0; --accent: #7cc4ae; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 32px 16px 48px; }
+  .sign { display: block; width: 48px; height: 48px; margin-bottom: 20px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 12px; color: var(--t2); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <img class="sign" src="/icon.svg" alt="" width="48" height="48">
+  <h1 data-t="title">Page not found</h1>
+  <p><a href="/" data-t="home">KepKep home page</a></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var WORDS = {
+    en: { title: "Page not found", home: "KepKep home page" },
+    ru: { title: "Такой страницы нет", home: "На главную KepKep" }
+  };
+  var lang = (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function (node) {
+    node.textContent = WORDS[lang][node.getAttribute("data-t")];
+  });
+})();
+</script>
+</body>
+</html>
