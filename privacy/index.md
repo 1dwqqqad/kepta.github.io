@@ -8,7 +8,7 @@ layout: default
 
 [English](#en)
 
-**Действует с:** 15 ноября 2026
+**Действует с:** 2 декабря 2026
 
 **Разработчик:** Aleksei Vlasov
 
@@ -20,25 +20,60 @@ KepKep — приложение для быстрых записей: задач
 ## Где хранятся ваши данные
 
 Всё, что вы записываете в KepKep, — записи, папки, проекты, настройки, приложенные снимки, звук голосовых записей и места
-напоминаний — хранится **только на вашем телефоне**, в закрытой папке приложения. Учётной записи в KepKep нет, и на свой
-сервер приложение ничего не отправляет. Резервное копирование Android для KepKep выключено: данные приложения не копируются в
-облако Google.
+напоминаний — хранится **только на вашем телефоне**, в закрытой папке приложения. Учётная запись в KepKep необязательна, и
+записи на сервере KepKep не хранятся — ни без неё, ни с ней. Резервное копирование Android для KepKep выключено: данные приложения
+не копируются в облако Google.
 
-Удаление приложения или очистка его данных в настройках Android стирает всё, что KepKep хранит.
+Удаление приложения или очистка его данных в настройках Android стирает всё, что KepKep хранит на телефоне.
+
+## Учётная запись и вход — только если вы входите
+
+Войти в KepKep можно тремя способами:
+
+- **Через Google.** Google передаёт KepKep вашу **почту**, **имя**, **ссылку на фото профиля** и **номер вашей учётной записи
+  Google**.
+- **Через Facebook.** Вход идёт в браузере, на странице Facebook, и с вашего согласия на ней Facebook передаёт KepKep вашу
+  **почту**, **имя**, **ссылку на фото профиля** и **номер вашей учётной записи Facebook** (разрешения `email` и
+  `public_profile`). Список друзей, публикации и другие сведения KepKep не запрашивает и от вашего имени ничего не публикует.
+- **Почтой.** На почту приходит письмо с кодом входа; письмо отправляет сервис рассылки **Resend** (resend.com).
+
+Учётные записи хранит сервер KepKep на **Supabase** (supabase.com) — облачном сервисе, который работает для KepKep по его
+поручению; сервер находится в Южной Корее (Сеул). На нём хранятся почта, способ входа и то, что передали Google или Facebook, а
+также суточный счёт голосового ввода через сервер (секунды звука и число разборов за день — см. ниже). Как при всяком запросе
+в интернет, сервер видит адрес IP телефона; журналы запросов Supabase хранит недолго. Почта нужна KepKep, чтобы узнавать вас
+при входе; других писем, кроме писем с кодом, KepKep не присылает.
+
+Google и Facebook узнают, что вы вошли в KepKep, и обрабатывают это по своим правилам:
+[Политика конфиденциальности Google](https://policies.google.com/privacy) и
+[Политика конфиденциальности Meta](https://www.facebook.com/privacy/policy/).
+
+**Выход** из учётной записи оставляет записи на телефоне. **Удалить учётную запись** можно в приложении («Ещё» → строка
+учётной записи → «Удалить учётную запись») или без приложения — на странице
+[kepkep.app/delete-account](https://kepkep.app/delete-account/), кодом из письма на почту учётной записи. Удаляются сразу и
+насовсем учётная запись — почта, способы входа и всё, что передали Google или Facebook, — и суточный счёт голоса; записи на
+телефонах остаются. Чтобы Facebook перестал передавать KepKep сведения, уберите KepKep и в настройках Facebook:
+«Настройки и конфиденциальность» → «Настройки» → «Приложения и сайты».
 
 ## Что уходит из телефона и кому
 
 ### Голосовой ввод — только когда вы им пользуетесь
 
-Чтобы превратить речь в запись, KepKep использует два сервиса:
+Речь в текст превращает один из двух распознавателей — выбор в настройках («Распознавание»):
 
-1. **Deepgram** (deepgram.com) — распознавание речи. Приложение отправляет **запись вашего голоса** и подсказку языка;
+1. **Распознаватель телефона** (по умолчанию, где он есть) — служба распознавания речи, установленная на телефоне; на
+   большинстве телефонов это сервис Google. Приложение отдаёт ей **запись вашего голоса** и язык, и служба обрабатывает её на
+   телефоне или на своём сервере по своим правилам. Если она запись не возьмёт, запись уходит в Deepgram.
+2. **Deepgram** (deepgram.com) — распознавание речи. Приложение отправляет **запись вашего голоса** и подсказку языка;
    в ответ приходит текст.
-2. **OpenAI** (openai.com) — разбор сказанного: дата, время, напоминания, повтор, подпункты. Приложение отправляет
-   **распознанный текст**, **текущие дату, время и часовой пояс телефона** и **названия ваших папок и проектов** (чтобы
-   сказанное «в папку Дом» нашло вашу папку); в ответ приходит разобранная запись.
 
-Оба сервиса находятся за пределами России (в США) и обрабатывают переданное по своим правилам. Если голосовым вводом не
+Сказанное разбирает **OpenAI** (openai.com): дата, время, напоминания, повтор, подпункты. Приложение отправляет
+**распознанный текст**, **текущие дату, время и часовой пояс телефона** и **названия ваших папок и проектов** (чтобы
+сказанное «в папку Дом» нашло вашу папку); в ответ приходит разобранная запись.
+
+Если вы вошли в учётную запись, запись голоса и текст идут к Deepgram и OpenAI **через сервер KepKep** (Supabase): он передаёт
+их дальше, не сохраняя, и записывает только суточный счёт — сколько секунд звука распознано и сколько раз разобран текст.
+
+Deepgram и OpenAI находятся за пределами России (в США) и обрабатывают переданное по своим правилам. Если голосовым вводом не
 пользоваться, ничего из этого не отправляется. Без сети запись ждёт на телефоне и отправляется, когда сеть появится.
 
 ### Напоминания о месте — только когда вы ими пользуетесь
@@ -88,7 +123,7 @@ KepKep не содержит рекламы, систем аналитики и 
   работают, без доступа в фоне — не приходят, пока приложение закрыто; всё остальное работает.
 - **Календарь (чтение)** — только когда вы переносите события из календаря телефона в KepKep. KepKep в календарь ничего
   не пишет.
-- **Интернет и состояние сети** — для голосового ввода, карты и поиска мест (см. выше).
+- **Интернет и состояние сети** — для входа, голосового ввода, карты и поиска мест (см. выше).
 
 Снимки приложение получает через приложение камеры или выбор файла и хранит у себя; к приложенным файлам оно держит
 только ссылку и право их открыть.
@@ -116,7 +151,7 @@ KepKep не предназначено специально для детей и
 
 # KepKep — Privacy Policy {#en}
 
-**Effective:** November 15, 2026
+**Effective:** December 2, 2026
 
 **Developer:** Aleksei Vlasov
 
@@ -128,25 +163,61 @@ and to whom, and how to stop it.
 ## Where your data is stored
 
 Everything you put into KepKep — records, folders, projects, settings, attached photos, the audio of voice records and
-reminder places — is stored **only on your phone**, in the app's private storage. KepKep has no accounts and sends nothing
-to a server of its own. Android backup is turned off for KepKep: its data is not copied to Google's cloud.
+reminder places — is stored **only on your phone**, in the app's private storage. A KepKep account is optional, and your
+records are not stored on the KepKep server, with an account or without one. Android backup is turned off for KepKep: its data
+is not copied to Google's cloud.
 
-Uninstalling the app or clearing its data in Android settings erases everything KepKep stores.
+Uninstalling the app or clearing its data in Android settings erases everything KepKep stores on the phone.
+
+## Account and sign-in — only if you sign in
+
+You can sign in to KepKep in three ways:
+
+- **With Google.** Google gives KepKep your **email address**, **name**, **profile photo link** and **Google account ID**.
+- **With Facebook.** Sign-in happens in the browser, on a Facebook page, and with your consent there Facebook gives KepKep
+  your **email address**, **name**, **profile photo link** and **Facebook user ID** (the `email` and `public_profile`
+  permissions). KepKep does not ask for your friends list, posts or anything else and never posts on your behalf.
+- **By email.** A sign-in code arrives by email; the email is sent by the **Resend** mailing service (resend.com).
+
+Accounts are kept by the KepKep server on **Supabase** (supabase.com), a cloud service that works for KepKep on its behalf;
+the server is in South Korea (Seoul). It stores your email address, how you sign in and what Google or Facebook passed on,
+and also the daily count of voice input through the server (seconds of audio and number of parses per day — see below). As
+with any internet request, the server sees the phone's IP address; Supabase keeps request logs only briefly. KepKep uses
+your email address to recognize you when you sign in and sends you no emails other than sign-in codes.
+
+Google and Facebook learn that you signed in to KepKep and handle that under their own terms: the
+[Google Privacy Policy](https://policies.google.com/privacy) and the
+[Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
+
+**Signing out** keeps your records on the phone. **To delete your account**, use the app (More → the account row → Delete
+account) or, without the app, the page [kepkep.app/delete-account](https://kepkep.app/delete-account/) with a code sent to
+the account's email. This deletes right away and for good the account — the email address, the sign-in methods and
+everything Google or Facebook passed on — and the daily voice count; the records on your phones stay. To stop Facebook from
+passing information to KepKep, also remove KepKep in Facebook's settings: Settings & privacy → Settings → Apps and websites.
 
 ## What leaves the phone, and to whom
 
 ### Voice input — only when you use it
 
-To turn speech into a record, KepKep uses two services:
+Speech is turned into text by one of two recognizers, chosen in settings ("Recognition"):
 
-1. **Deepgram** (deepgram.com) — speech recognition. The app sends **the recording of your voice** and a language hint and
+1. **The phone's recognizer** (the default where there is one) — the speech recognition service installed on the phone; on
+   most phones this is a Google service. The app gives it **the recording of your voice** and the language, and the service
+   processes it on the phone or on its own server under its own terms. If it doesn't take the recording, the recording goes
+   to Deepgram.
+2. **Deepgram** (deepgram.com) — speech recognition. The app sends **the recording of your voice** and a language hint and
    receives the text.
-2. **OpenAI** (openai.com) — understanding what was said: date, time, reminders, repeat, subtasks. The app sends **the
-   recognized text**, **the phone's current date, time and time zone** and **the names of your folders and projects** (so
-   that "to the Home folder" finds your folder) and receives the parsed record.
 
-Both services are outside Russia (in the USA) and process the data under their own terms. If you don't use voice input,
-none of this is sent. Without a connection, a recording waits on the phone and is sent when the connection returns.
+What was said is parsed by **OpenAI** (openai.com): date, time, reminders, repeat, subtasks. The app sends **the recognized
+text**, **the phone's current date, time and time zone** and **the names of your folders and projects** (so that "to the
+Home folder" finds your folder) and receives the parsed record.
+
+If you are signed in, the voice recording and the text go to Deepgram and OpenAI **through the KepKep server** (Supabase): it
+passes them on without storing them and records only the daily count — how many seconds of audio were recognized and how many
+times text was parsed.
+
+Deepgram and OpenAI are outside Russia (in the USA) and process the data under their own terms. If you don't use voice
+input, none of this is sent. Without a connection, a recording waits on the phone and is sent when the connection returns.
 
 ### Location reminders — only when you use them
 
@@ -193,7 +264,7 @@ KepKep has no ads, analytics or tracking, and does not sell or pass your data to
   reminders don't work; without background access, they don't come while the app is closed; everything else works.
 - **Calendar (read)** — only when you import events from the phone's calendar into KepKep. KepKep writes nothing to the
   calendar.
-- **Internet and network state** — for voice input, the map and place search (see above).
+- **Internet and network state** — for sign-in, voice input, the map and place search (see above).
 
 Photos come from the camera app or the file picker and are stored by the app; for attached files, the app keeps only a
 link and the right to open them.
