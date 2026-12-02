@@ -50,14 +50,16 @@
   <p class="lead" data-t="lead">An app for quick capture of tasks, notes and lists.</p>
 
   <nav class="card" aria-label="KepKep">
-    <a href="/privacy/"><span class="what" data-t="privacy">Privacy Policy</span></a>
+    <a href="/privacy/" data-page="privacy"><span class="what" data-t="privacy">Privacy Policy</span></a>
     <a href="mailto:keptatodo@gmail.com"><span class="what" data-t="mail">Contact</span><span class="to">keptatodo@gmail.com</span></a>
   </nav>
 </main>
 <script>
 (function () {
   "use strict";
-  // Без сценария страница стоит по-английски — как строки приложения по умолчанию; сценарий ставит язык телефона.
+  // Без сценария страница стоит по-английски — как строки приложения по умолчанию; сценарий ставит язык телефона, а
+  // запрос ?lang=ru или ?lang=en — названный язык (с ним сюда возвращается страница политики). Ссылка на политику несёт
+  // язык страницы: запросом — политика показывает одну половину, якорем — запасной ход без сценария.
   var WORDS = {
     en: {
       lead: "An app for quick capture of tasks, notes and lists.",
@@ -70,9 +72,12 @@
       mail: "Написать разработчику"
     }
   };
-  var lang = (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
+  var asked = new URLSearchParams(location.search).get("lang");
+  var lang = asked === "ru" || asked === "en" ? asked
+    : (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
   function paint() {
     document.documentElement.lang = lang;
+    document.querySelector("[data-page='privacy']").setAttribute("href", "/privacy/?lang=" + lang + "#" + lang);
     document.querySelectorAll("[data-t]").forEach(function (node) {
       node.textContent = WORDS[lang][node.getAttribute("data-t")];
     });

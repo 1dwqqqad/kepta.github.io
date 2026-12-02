@@ -4,7 +4,7 @@ lang: ru
 layout: default
 ---
 
-# KepKep — политика конфиденциальности
+# KepKep — политика конфиденциальности {#ru}
 
 [English](#en)
 

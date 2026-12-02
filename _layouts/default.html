@@ -15,9 +15,15 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   header, main { max-width: 42rem; margin: 0 auto; padding: 0 16px; }
-  header { padding-top: 24px; }
+  header { padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
   .home { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--t1); font-weight: 600;
     text-decoration: none; }
+  .lang { font-size: 0.9rem; }
+  .lang button { background: none; border: 0; min-height: 48px; padding: 4px 0; margin-left: 16px; color: var(--t2);
+    cursor: pointer; font: inherit; text-decoration: underline; }
+  .lang button[aria-pressed="true"] { color: var(--t1); text-decoration: none; font-weight: 600; }
+  .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
   .home img { width: 28px; height: 28px; }
   .home:hover span, .home:focus-visible span { text-decoration: underline; }
   main { padding-top: 16px; padding-bottom: 64px; overflow-wrap: break-word; }
@@ -35,9 +41,79 @@
 <body>
 <header>
   <a class="home" href="/"><img src="/icon.svg" alt="" width="28" height="28"><span>KepKep</span></a>
+  <div class="lang" role="group" aria-label="Language · Язык" hidden>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+  </div>
 </header>
 <main>
 {{ content }}
 </main>
+<script>
+(function () {
+  "use strict";
+  // Язык страницы. Страница двуязычная: заголовки первого уровня с метками «ru» и «en» делят её на половины. Без запроса
+  // и без сценария стоят обе — так её читают по адресу из Play Console. С запросом ?lang=ru или ?lang=en остаётся одна
+  // половина: так страницу открывает приложение (на языке своих слов) и главная сайта. Якорь #en в адресе приложения —
+  // запасной ход без сценария.
+  var LANGS = ["ru", "en"];
+  var main = document.querySelector("main");
+  var heads = {};
+  LANGS.forEach(function (code) {
+    var head = document.getElementById(code);
+    if (head && head.parentNode === main && head.tagName === "H1") heads[code] = head;
+  });
+  var asked = new URLSearchParams(location.search).get("lang");
+  if (LANGS.indexOf(asked) < 0 || !heads.ru || !heads.en) return;
+
+  // Половина — всё от своего заголовка до заголовка другой половины; черта между половинами и ссылка-якорь на другую
+  // половину при одной половине не нужны.
+  var parts = { ru: [], en: [] };
+  var extra = [];
+  var at = null;
+  Array.prototype.forEach.call(main.children, function (node) {
+    LANGS.forEach(function (code) { if (node === heads[code]) at = code; });
+    var jump = node.tagName === "P" && node.children.length === 1 && node.textContent.trim() === node.children[0].textContent.trim() &&
+      /^#(ru|en)$/.test(node.children[0].getAttribute("href") || "");
+    var next = node.nextElementSibling;
+    var rule = node.tagName === "HR" && (next === heads.ru || next === heads.en);
+    if (jump || rule) extra.push(node);
+    else if (at) parts[at].push(node);
+  });
+
+  var group = document.querySelector(".lang");
+  var home = document.querySelector(".home");
+  function show(lang) {
+    LANGS.forEach(function (code) {
+      parts[code].forEach(function (node) { node.hidden = code !== lang; });
+    });
+    extra.forEach(function (node) { node.hidden = true; });
+    document.documentElement.lang = lang;
+    document.title = heads[lang].textContent;
+    home.setAttribute("href", "/?lang=" + lang);
+    group.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+  }
+  group.querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      show(lang);
+      history.replaceState(null, "", location.pathname + "?lang=" + lang);
+      window.scrollTo(0, 0);
+    });
+  });
+  group.hidden = false;
+  show(asked);
+  // Якорь своё отслужил: половина одна и начинается с верха страницы. С ним браузер поставил бы страницу на заголовок и
+  // увёл бы шапку с выбором языка за верх окна — якорь снимается, страница встаёт к началу (и после загрузки тоже: к
+  // якорю браузер прокручивает и по её концу).
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener("load", function () { window.scrollTo(0, 0); }, { once: true });
+  }
+})();
+</script>
 </body>
 </html>
