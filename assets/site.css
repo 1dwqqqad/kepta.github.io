@@ -1,0 +1,238 @@
+/* Сайт KepKep. Краски и шрифт — те же, что на экране приложения (схема «Нейтральная», светлая и тёмная): страница
+   сложена из его материала — серый фон, белые карточки записей, пилюли тегов, синяя кнопка «+». Знак не перекрашивается.
+   Страницы собирает tools/site/pages.py; этот файл публикуется как есть. */
+
+@font-face {
+  font-family: "Roboto"; font-style: normal; font-weight: 300 900; font-stretch: 75% 100%; font-display: swap;
+  src: url("fonts/roboto-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Roboto"; font-style: normal; font-weight: 300 900; font-stretch: 75% 100%; font-display: swap;
+  src: url("fonts/roboto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #EBEBEB; --card: #FFFFFF; --ink: #1E1E1E; --quiet: #545454; --line: #D0D0D0;
+  --accent: #1D6AAE; --accent-ink: #145186; --accent-press: #17568E; --on-accent: #FFFFFF;
+  --chip: #DBECFF; --chip-line: #A9CCEE;
+  --tag-a-bg: #E8E1D9; --tag-a: #5E3E18; --tag-b-bg: #ECE2E6; --tag-b: #704054; --tag-c-bg: #E1E4EB; --tag-c: #3B4C6F;
+  --glow: rgba(29, 106, 174, .30); --bezel: #1E1E1E;
+  --gut: 20px;
+}
+@media (min-width: 48rem) { :root { --gut: 32px; } }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1117; --card: #21232B; --ink: #EAEDF4; --quiet: #B1B5C2; --line: #32353E;
+    --accent: #A9A0F4; --accent-ink: #C6C2F7; --accent-press: #BDB6F7; --on-accent: #191729;
+    --chip: #312E49; --chip-line: #4A4670;
+    --tag-a-bg: #3C3C34; --tag-a: #CEC385; --tag-b-bg: #453D41; --tag-b: #FBC8C3; --tag-c-bg: #393847; --tag-c: #C0AFDF;
+    --glow: rgba(169, 160, 244, .22); --bezel: #32353E;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.55 "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--accent-ink); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.wrap { width: min(100% - 2 * var(--gut), 72rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--card); color: var(--ink); padding: 10px 14px;
+  border-radius: 12px; z-index: 5; }
+.skip:focus { left: 8px; }
+
+/* Шапка */
+.top-in { display: flex; align-items: center; gap: 8px 28px; flex-wrap: wrap; padding-block: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;
+  font-weight: 760; font-size: 1.375rem; letter-spacing: -.01em; margin-right: auto; }
+.brand img { width: 38px; height: 38px; }
+.top nav { display: flex; gap: 4px; }
+.top nav a, .lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 14px;
+  color: var(--ink); text-decoration: none; font-weight: 500; }
+.top nav a:hover, .lang:hover { background: var(--card); }
+.top nav a[aria-current="page"] { background: var(--card); }
+.lang { color: var(--quiet); }
+@media (max-width: 30rem) {
+  /* Узкий экран: знак, «Возможности» и язык стоят одной строкой. */
+  .top-in { gap: 8px 2px; }
+  .brand { gap: 10px; font-size: 1.25rem; }
+  .brand img { width: 32px; height: 32px; }
+  .top nav a, .lang { padding: 0 8px; font-size: .9375rem; }
+}
+
+/* Заголовки и текст */
+h1 { font-size: clamp(2.6rem, 5.4vw + .6rem, 4.75rem); line-height: 1.02; font-weight: 800; font-stretch: 88%;
+  letter-spacing: -.022em; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 2.4vw + .9rem, 2.85rem); line-height: 1.08; font-weight: 760; font-stretch: 92%;
+  letter-spacing: -.016em; text-wrap: balance; }
+h3 { font-size: 1.0625rem; line-height: 1.35; font-weight: 660; }
+.lead { font-size: clamp(1.15rem, .6vw + 1rem, 1.35rem); line-height: 1.45; color: var(--quiet); max-width: 34rem;
+  text-wrap: pretty; }
+.band { padding-block: clamp(2.25rem, 4.5vw, 4rem); }
+
+/* Кнопка и пилюля состояния */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 1.6rem;
+  border-radius: 20px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.0625rem;
+  text-decoration: none; box-shadow: 0 14px 30px -14px var(--glow); }
+.btn:hover { background: var(--accent-press); }
+.soon { display: inline-flex; align-items: baseline; gap: .5em; padding: .5em 1em; border-radius: 999px;
+  background: var(--chip); color: var(--accent-ink); border: 1.5px solid var(--chip-line); font-weight: 600; }
+.note { color: var(--quiet); font-size: .9375rem; }
+
+/* Первый экран */
+.hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.5rem); }
+.hero-in { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+@media (min-width: 60rem) { .hero-in { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); } }
+.hero-text > * + * { margin-top: 1.5rem; }
+.hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 2rem; }
+.hero-more { font-weight: 500; }
+
+/* Сцена: знак приложения во весь рост, перед ним телефон. Просвет галочки уходит за угол плитки — как в знаке. */
+.stage { position: relative; width: min(100%, 33rem); margin-inline: auto; }
+.stage-sign { position: absolute; right: 0; top: 50%; width: 82%; aspect-ratio: 1; transform: translateY(-50%); }
+.stage .phone { position: relative; width: 56%; margin-left: 4%; }
+.stage-hint { margin-top: 1.1rem; text-align: center; }
+
+/* Телефон */
+.phone { position: relative; aspect-ratio: 9 / 16; border-radius: 11.5% / 6.5%; background: var(--bezel);
+  padding: 2.6%; box-shadow: 0 34px 60px -28px var(--glow), 0 2px 0 rgba(255, 255, 255, .06) inset; }
+/* Пока снимок не загружен, экран стоит тоном страницы: светлый прямоугольник на тёмной странице слепил бы. */
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 9.5% / 5.3%; overflow: hidden;
+  background: var(--bg); }
+.phone-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Показ на первом экране: «+» на снимке нажимается, и поднимается лист новой записи — второй снимок того же экрана.
+   Вуаль — его верх (до 69,9 % высоты), лист — низ; так ход повторяет ход приложения, а не меняет картинку. */
+.demo-veil { clip-path: inset(0 0 30.1% 0); opacity: 0; transition: opacity .28s ease; }
+.demo-sheet { clip-path: inset(69.9% 0 0 0); transform: translateY(30.5%); transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
+.demo.open .demo-veil { opacity: 1; }
+.demo.open .demo-sheet { transform: none; }
+.demo button { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; }
+.demo-plus { left: 41.76%; top: 90.36%; width: 16.48%; height: 5.99%; border-radius: 26% / 40%; }
+/* Цель касания шире рисунка: на узком экране «+» на снимке — 29 × 20 точек, пальцем в него не попасть. */
+.demo-plus::before { content: ""; position: absolute; inset: -14px -10px; }
+/* Кольцо выходит с задержкой: «+» возвращается в тот же миг, что лист начинает уходить, и без неё кольцо вспыхивало бы
+   на ещё не ушедшем листе. */
+.demo-plus::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #1D6AAE;
+  opacity: 0; animation: ring 2.4s ease-out .4s infinite; }
+.demo-shut { inset: 0; display: none; }
+.demo.open .demo-plus { display: none; }
+.demo.open .demo-shut { display: block; }
+.demo button:focus-visible { outline: 3px solid #1D6AAE; outline-offset: 4px; }
+@keyframes ring { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(1.5, 1.75); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .demo-veil, .demo-sheet { transition: none; }
+  .demo-plus::after { animation: none; opacity: .9; transform: scale(1.18, 1.3); }
+}
+
+/* Четыре входа записи */
+.ways { display: grid; gap: 2rem 2.5rem; margin-top: 2.5rem; }
+@media (min-width: 36rem) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) { .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ways svg { width: 30px; height: 30px; color: var(--accent); margin-bottom: .9rem; }
+.ways p { margin-top: .35rem; color: var(--quiet); font-size: 1rem; }
+
+/* Глава: снимок и текст */
+.chapter { display: grid; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.chapter .phone { width: min(100%, 17.5rem); margin-inline: auto; }
+@media (min-width: 52rem) {
+  /* Пара «снимок и текст» стоит по середине страницы: у перевёрнутой главы зазор тот же, что у прямой. */
+  .chapter { --pic: 19rem; grid-template-columns: minmax(0, var(--pic)) minmax(0, 34rem); justify-content: center; }
+  .chapter.flip { grid-template-columns: minmax(0, 34rem) minmax(0, var(--pic)); }
+  /* В разметке текст идёт первым (на узком экране заголовок стоит над снимком); здесь снимок встаёт слева. */
+  .chapter:not(.flip) > .chapter-pic { order: -1; }
+  .chapter.wide { --pic: 25rem; }
+}
+.chapter-text { max-width: 36rem; }
+.chapter-text > p { margin-top: 1.1rem; color: var(--quiet); font-size: 1.125rem; text-wrap: pretty; }
+
+/* Список с галочкой знака */
+.ticks { margin-top: 1.5rem; display: grid; gap: .8rem; }
+.ticks li { position: relative; padding-left: 2rem; text-wrap: pretty; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 1.15em; height: 1.15em;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l6 6L21 5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l6 6L21 5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Две колонки без снимка: слева заголовок и разделы, справа список */
+.split { display: grid; gap: 2rem clamp(2rem, 6vw, 5.5rem); }
+@media (min-width: 52rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .split > .ticks { margin-top: .5rem; } }
+.split-say { margin-top: 1.1rem; color: var(--quiet); font-size: 1.125rem; }
+
+/* Разделы приложения — пилюлями его тегов */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.chips li { padding: .32em .9em; border-radius: 999px; font-weight: 500; background: var(--tag-c-bg); color: var(--tag-c); }
+.chips li:nth-child(3n + 1) { background: var(--tag-a-bg); color: var(--tag-a); }
+.chips li:nth-child(3n + 2) { background: var(--tag-b-bg); color: var(--tag-b); }
+
+/* «Ваши записи — у вас»: карточка записи во всю ширину */
+.own { background: var(--card); border-radius: 36px; padding: clamp(2rem, 6vw, 4.5rem); }
+.own-in { display: grid; gap: 1.5rem 4rem; }
+@media (min-width: 52rem) { .own-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+.own-in p { color: var(--quiet); font-size: 1.125rem; text-wrap: pretty; }
+.own-in p + p { margin-top: 1rem; }
+
+/* Светлая и тёмная: два телефона внахлёст */
+.duo { display: flex; align-items: flex-start; width: min(100%, 25rem); margin-inline: auto; }
+.duo .phone { flex: none; width: 56%; margin-inline: 0; }
+.duo .phone + .phone { margin: 14% 0 0 -12%; }
+
+/* Заключительная полоса */
+.cta { position: relative; overflow: hidden; background: var(--accent); color: var(--on-accent); border-radius: 36px;
+  padding: clamp(2.25rem, 6vw, 4.5rem); display: grid; gap: 1.75rem; justify-items: start; }
+.cta > * { position: relative; }
+/* Просвет галочки знака: тот же путь и та же толщина, уходит за правый верхний угол полосы. */
+.cta::before { content: ""; position: absolute; right: -2%; bottom: -38%; width: min(46%, 26rem); aspect-ratio: 1;
+  opacity: .16; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M21.3 51.2L44.4 76.6L126.8-30' fill='none' stroke='%23fff' stroke-width='18.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (prefers-color-scheme: dark) { .cta::before { filter: invert(1); opacity: .12; } }
+@media (max-width: 44rem) { .cta::before { display: none; } }
+.cta p { font-size: 1.125rem; max-width: 34rem; }
+.cta a { color: inherit; }
+.cta .btn { background: var(--on-accent); color: var(--accent); box-shadow: none; }
+.cta .btn:hover { background: var(--on-accent); opacity: .92; }
+.cta :focus-visible { outline-color: var(--on-accent); }
+
+/* Страница «Возможности» */
+.page-head { padding-block: clamp(2rem, 5vw, 4rem) 0; }
+.page-head .lead { margin-top: 1.25rem; max-width: 40rem; }
+.group { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+@media (min-width: 56rem) { .group { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); } }
+.group-side .phone { width: min(100%, 15rem); margin-top: 2rem; }
+@media (max-width: 55.99rem) { .group-side .phone { margin-inline: auto; } }
+.rows { background: var(--card); border-radius: 28px; padding: .5rem clamp(1.25rem, 3vw, 2rem); }
+.rows div { padding: 1.15rem 0; }
+.rows div + div { border-top: 1px solid var(--line); }
+.rows dt { font-weight: 660; }
+.rows dd { margin-top: .3rem; color: var(--quiet); text-wrap: pretty; }
+
+/* Страница «Скачать» */
+.get { background: var(--card); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.5rem;
+  justify-items: start; max-width: 40rem; margin-top: 2.5rem; }
+.get h2 { font-size: 1.6rem; }
+
+/* Подвал */
+.foot { border-top: 1px solid var(--line); padding-block: 3rem 3.5rem; margin-top: clamp(2rem, 5vw, 4rem); }
+.foot-in { display: grid; gap: 2rem 3rem; }
+@media (min-width: 44rem) { .foot-in { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); } }
+.foot .brand { font-size: 1.2rem; }
+.foot .brand img { width: 32px; height: 32px; }
+.foot-say { margin-top: .9rem; color: var(--quiet); max-width: 20rem; font-size: 1rem; }
+.foot h2 { font-size: 1rem; font-weight: 660; font-stretch: 100%; letter-spacing: 0; color: var(--quiet); }
+.foot ul { margin-top: .75rem; display: grid; gap: .15rem; }
+.foot li a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink); text-decoration: none; }
+.foot li a:hover { text-decoration: underline; }
+.foot-end { margin-top: 2.5rem; color: var(--quiet); font-size: .9375rem; }

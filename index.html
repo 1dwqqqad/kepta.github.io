@@ -3,93 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KepKep</title>
-<meta name="description" content="KepKep is an app for quick capture of tasks, notes and lists.">
+<title>KepKep — to-do list and calendar for quick capture</title>
+<meta name="description" content="KepKep is an Android app for quick capture of tasks, notes and lists — by voice or with one tap. Day review, reminders, calendar. No account, no ads.">
 <link rel="canonical" href="https://kepkep.app/">
+<link rel="alternate" hreflang="en" href="https://kepkep.app/">
+<link rel="alternate" hreflang="ru" href="https://kepkep.app/ru/">
+<link rel="alternate" hreflang="x-default" href="https://kepkep.app/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-256.png">
+<meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1117" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="KepKep">
-<meta property="og:description" content="An app for quick capture of tasks, notes and lists.">
+<meta property="og:site_name" content="KepKep">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="KepKep — to-do list and calendar for quick capture">
+<meta property="og:description" content="KepKep is an Android app for quick capture of tasks, notes and lists — by voice or with one tap. Day review, reminders, calendar. No account, no ads.">
 <meta property="og:url" content="https://kepkep.app/">
-<meta property="og:image" content="https://kepkep.app/icon-256.png">
-<style>
-  :root { --bg: #f4f4f2; --card: #ffffff; --t1: #1d1d1b; --t2: #5d5d58; --line: #e3e3df; --accent: #2f6f5e; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #141413; --card: #1f1f1d; --t1: #ecece8; --t2: #a6a6a0; --line: #33332f; --accent: #7cc4ae; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 34rem; margin: 0 auto; padding: 32px 16px 48px; }
-  .lang { margin-bottom: 40px; font-size: 0.9rem; }
-  .lang button { background: none; border: 0; padding: 4px 0; margin-right: 16px; color: var(--t2); cursor: pointer;
-    font: inherit; text-decoration: underline; }
-  .lang button[aria-pressed="true"] { color: var(--t1); text-decoration: none; font-weight: 600; }
-  .sign { display: block; width: 72px; height: 72px; margin-bottom: 20px; }
-  h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 8px; }
-  .lead { margin: 0; color: var(--t2); font-size: 1.125rem; text-wrap: balance; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin: 32px 0 0; overflow: hidden; }
-  .card a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px;
-    min-height: 56px; padding: 12px 16px; color: var(--t1); text-decoration: none; }
-  .card a + a { border-top: 1px solid var(--line); }
-  .card a:hover .what, .card a:focus-visible .what { text-decoration: underline; }
-  .card a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .what { font-weight: 600; }
-  .to { color: var(--t2); overflow-wrap: anywhere; }
-</style>
+<meta property="og:image" content="https://kepkep.app/assets/og-en.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=a21fb6517e">
+<script>(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("kepkep-lang"),w=q==="ru"||q==="en"?q:s==="ru"||s==="en"?s:(navigator.language||"en").toLowerCase().indexOf("ru")===0?"ru":"en";if(w==="ru")location.replace("/ru/");}catch(e){}})();</script>
 </head>
 <body>
-<main>
-  <div class="lang" role="group" aria-label="Language · Язык">
-    <button type="button" data-lang="en" aria-pressed="true">English</button>
-    <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/"><img src="/icon.svg" width="38" height="38" alt="">KepKep</a>
+  <nav aria-label="Site"><a href="/features/">Features</a></nav>
+  <a class="lang" href="/ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-text">
+    <h1>Capture a thought in a second</h1>
+    <p class="lead">KepKep is an app for quick capture of tasks, notes and lists. Tap “+” or just speak. Sort it out later, when you have time.</p>
+    <div class="hero-act"><span class="soon">Coming soon to Google Play</span><a class="hero-more" href="/features/">See what KepKep can do</a></div>
+    <p class="note">For Android 8 and later</p>
   </div>
+  <div class="hero-pic">
+    <div class="stage"><img class="stage-sign" src="/icon.svg" width="512" height="512" alt=""><div class="phone demo" data-demo><div class="phone-screen"><img src="/assets/shots/en/today.webp" width="720" height="1280" alt="The Today screen in KepKep: a shopping list and tasks grouped into Anytime, Day and Evening."><img class="demo-veil" aria-hidden="true" src="/assets/shots/en/capture.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><img class="demo-sheet" aria-hidden="true" src="/assets/shots/en/capture.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><button class="demo-plus" type="button" aria-expanded="false" aria-label="Open a new entry"></button><button class="demo-shut" type="button" aria-label="Close the new entry"></button></div></div></div>
+    <p class="note stage-hint">Tap “+” on the screen to see a new entry</p>
+  </div>
+</div></section>
 
-  <img class="sign" src="/icon.svg" alt="" width="72" height="72">
-  <h1>KepKep</h1>
-  <p class="lead" data-t="lead">An app for quick capture of tasks, notes and lists.</p>
+<section class="band" aria-labelledby="ways"><div class="wrap">
+  <h2 id="ways">Capture right away</h2>
+  <ul class="ways"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><h3>One tap</h3><p>“+” opens a new entry with the keyboard.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><h3>Your voice</h3><p>Hold “+” to record your voice for as long as you hold it. Your phone’s speech recognizer turns it into text (Android 13 and later); where there is none, the audio stays with the entry.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><h3>Widgets and tiles</h3><p>Home screen widgets and Quick Settings tiles; capture from the lock screen if you allow it.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><h3>Share</h3><p>Text from other apps comes in via Share.</p></li></ul>
+</div></section>
 
-  <nav class="card" aria-label="KepKep">
-    <a href="/privacy/" data-page="privacy"><span class="what" data-t="privacy">Privacy Policy</span></a>
-    <a href="mailto:keptatodo@gmail.com"><span class="what" data-t="mail">Contact</span><span class="to">keptatodo@gmail.com</span></a>
-  </nav>
+<section class="band"><div class="wrap chapter">
+  <div class="chapter-text"><h2>Dates, reminders, repeats</h2><p>An entry can carry a due date, a time, a duration and a deadline — and several reminders, not just one.</p><ul class="ticks"><li>Repeats as a series: every day gets its own entry, so you can close Tuesday without closing the whole week.</li><li>Location reminders: when you arrive or leave.</li><li>Quiet time while you work: reminders stay silent until you’re done.</li></ul></div>
+  <div class="chapter-pic"><div class="phone"><div class="phone-screen"><img src="/assets/shots/en/card.webp" width="720" height="1280" alt="An open task with subtasks, a date, a time, a reminder and a folder." loading="lazy" decoding="async"></div></div></div>
+</div></section>
+
+<section class="band"><div class="wrap chapter flip">
+  <div class="chapter-text"><h2>Nothing moves on its own</h2><p>Day review shows what was left from yesterday. You decide what happens to it: today, later, or done.</p></div>
+  <div class="chapter-pic"><div class="phone"><div class="phone-screen"><img src="/assets/shots/en/review.webp" width="720" height="1280" alt="Day review: a task left from yesterday and the choices Day, Evening, Tomorrow, Someday and Done." loading="lazy" decoding="async"></div></div></div>
+</div></section>
+
+<section class="band"><div class="wrap chapter">
+  <div class="chapter-text"><h2>Month, agenda and an hourly day view</h2><p>The calendar shows your entries day by day. Events from your phone’s calendar can be imported as entries.</p></div>
+  <div class="chapter-pic"><div class="phone"><div class="phone-screen"><img src="/assets/shots/en/calendar.webp" width="720" height="1280" alt="The calendar: a month grid above today’s agenda." loading="lazy" decoding="async"></div></div></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div><h2>Order without clutter</h2><p class="split-say">Eight sections are there from the start:</p><ul class="chips"><li>Inbox</li><li>Today</li><li>Soon</li><li>No date</li><li>Someday</li><li>Notes</li><li>Lists</li><li>Archive</li></ul></div>
+  <ul class="ticks"><li>Folders, projects with dates, and tags.</li><li>Batch mode: select several entries and act on them at once.</li><li>Deleted something by mistake? Tap Undo on the bar at the bottom.</li><li>Print a section, folder or project to PDF, JPG or Excel.</li></ul>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="own"><div class="own-in">
+  <h2>Your entries stay with you</h2>
+  <div><p>No account needed, no ads.</p><p>Entries are stored on your phone; Android backup moves them to a new phone.</p><p><a href="/privacy/?lang=en#en">Privacy Policy</a></p></div>
+</div></div></div></section>
+
+<section class="band"><div class="wrap chapter flip wide">
+  <div class="chapter-text"><h2>Your look</h2><p>Six color schemes, light and dark themes. English and Russian.</p></div>
+  <div class="chapter-pic"><div class="duo"><div class="phone"><div class="phone-screen"><img src="/assets/shots/en/today.webp" width="720" height="1280" alt="The Today screen in KepKep: a shopping list and tasks grouped into Anytime, Day and Evening." loading="lazy" decoding="async"></div></div><div class="phone"><div class="phone-screen"><img src="/assets/shots/en/dark.webp" width="720" height="1280" alt="The Today screen in the dark theme." loading="lazy" decoding="async"></div></div></div></div>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="cta"><h2>KepKep is coming to Google Play</h2><p>Questions or ideas? Write to the developer: <a href="mailto:keptatodo@gmail.com">keptatodo@gmail.com</a></p></div></div></section>
 </main>
-<script>
-(function () {
-  "use strict";
-  // Без сценария страница стоит по-английски — как строки приложения по умолчанию; сценарий ставит язык телефона, а
-  // запрос ?lang=ru или ?lang=en — названный язык (с ним сюда возвращается страница политики). Ссылка на политику несёт
-  // язык страницы: запросом — политика показывает одну половину, якорем — запасной ход без сценария.
-  var WORDS = {
-    en: {
-      lead: "An app for quick capture of tasks, notes and lists.",
-      privacy: "Privacy Policy",
-      mail: "Contact"
-    },
-    ru: {
-      lead: "Приложение для быстрых записей: задач, заметок и списков.",
-      privacy: "Политика конфиденциальности",
-      mail: "Написать разработчику"
-    }
-  };
-  var asked = new URLSearchParams(location.search).get("lang");
-  var lang = asked === "ru" || asked === "en" ? asked
-    : (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
-  function paint() {
-    document.documentElement.lang = lang;
-    document.querySelector("[data-page='privacy']").setAttribute("href", "/privacy/?lang=" + lang + "#" + lang);
-    document.querySelectorAll("[data-t]").forEach(function (node) {
-      node.textContent = WORDS[lang][node.getAttribute("data-t")];
-    });
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
-    });
-  }
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { lang = b.getAttribute("data-lang"); paint(); });
-  });
-  paint();
-})();
-</script>
+<footer class="foot"><div class="wrap">
+  <div class="foot-in">
+    <div><a class="brand" href="/"><img src="/icon.svg" width="32" height="32" alt="">KepKep</a><p class="foot-say">An app for quick capture of tasks, notes and lists.</p></div>
+    <div><h2>App</h2><ul><li><a href="/features/">Features</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="mailto:keptatodo@gmail.com">Write to the developer</a></li></ul></div>
+    <div><h2>Legal</h2><ul><li><a href="/privacy/?lang=en#en">Privacy Policy</a></li></ul></div>
+  </div>
+  <p class="foot-end">© 2026 KepKep. Google Play and Android are trademarks of Google LLC.</p>
+</div></footer>
+<script src="/assets/site.js?v=73bda3a96b" defer></script>
 </body>
 </html>

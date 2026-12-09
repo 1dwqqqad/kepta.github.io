@@ -8,7 +8,7 @@ layout: default
 
 [English](#en)
 
-**Действует с:** 2 декабря 2026
+**Действует с:** 9 декабря 2026
 
 **Разработчик:** Aleksei Vlasov
 
@@ -20,11 +20,18 @@ KepKep — приложение для быстрых записей: задач
 ## Где хранятся ваши данные
 
 Всё, что вы записываете в KepKep, — записи, папки, проекты, настройки, приложенные снимки, звук голосовых записей и места
-напоминаний — хранится **только на вашем телефоне**, в закрытой папке приложения. Учётная запись в KepKep необязательна, и
-записи на сервере KepKep не хранятся — ни без неё, ни с ней. Резервное копирование Android для KepKep выключено: данные приложения
-не копируются в облако Google.
+напоминаний — хранится **на вашем телефоне**, в закрытой папке приложения. Учётная запись в KepKep необязательна, и
+записи на сервере KepKep не хранятся — ни без неё, ни с ней.
 
-Удаление приложения или очистка его данных в настройках Android стирает всё, что KepKep хранит на телефоне.
+**Резервная копия Android.** Если на телефоне включено резервное копирование Android, система сама сохраняет копию ваших
+записей (вместе с местами напоминаний) и настроек KepKep в вашем аккаунте Google и возвращает её, когда вы заново ставите
+приложение или настраиваете новый телефон. Снимки и звук в эту копию не входят — они переезжают только при прямом переносе
+данных с телефона на телефон. Копию делает и хранит Android, а не KepKep: разработчик её не получает и прочитать не может; на
+телефонах с Android 9 и новее и блокировкой экрана она зашифрована кодом блокировки. Выключить копирование или стереть копию
+можно в настройках Android, в разделе резервного копирования.
+
+Удаление приложения или очистка его данных в настройках Android стирает всё, что KepKep хранит на телефоне; копия в аккаунте
+Google при этом остаётся, и при новой установке приложения Android вернёт её.
 
 ## Учётная запись и вход — только если вы входите
 
@@ -151,7 +158,7 @@ KepKep не предназначено специально для детей и
 
 # KepKep — Privacy Policy {#en}
 
-**Effective:** December 2, 2026
+**Effective:** December 9, 2026
 
 **Developer:** Aleksei Vlasov
 
@@ -163,11 +170,18 @@ and to whom, and how to stop it.
 ## Where your data is stored
 
 Everything you put into KepKep — records, folders, projects, settings, attached photos, the audio of voice records and
-reminder places — is stored **only on your phone**, in the app's private storage. A KepKep account is optional, and your
-records are not stored on the KepKep server, with an account or without one. Android backup is turned off for KepKep: its data
-is not copied to Google's cloud.
+reminder places — is stored **on your phone**, in the app's private storage. A KepKep account is optional, and your
+records are not stored on the KepKep server, with an account or without one.
 
-Uninstalling the app or clearing its data in Android settings erases everything KepKep stores on the phone.
+**Android backup.** If Android backup is turned on on your phone, the system itself saves a copy of your KepKep records
+(including reminder places) and settings to your Google account and puts it back when you reinstall the app or set up a new
+phone. Photos and audio are not part of that copy — they move only in a direct phone-to-phone data transfer. The copy is made
+and kept by Android, not by KepKep: the developer does not receive it and cannot read it; on phones with Android 9 or later and
+a screen lock it is encrypted with your lock code. You can turn the backup off or erase the copy in Android settings, in the
+backup section.
+
+Uninstalling the app or clearing its data in Android settings erases everything KepKep stores on the phone; the copy in your
+Google account stays, and Android restores it when the app is installed again.
 
 ## Account and sign-in — only if you sign in
 
