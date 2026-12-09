@@ -6,38 +6,47 @@
 <meta name="robots" content="noindex">
 <title>KepKep</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<style>
-  :root { --bg: #f4f4f2; --t1: #1d1d1b; --t2: #5d5d58; --accent: #2f6f5e; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #141413; --t1: #ecece8; --t2: #a6a6a0; --accent: #7cc4ae; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 34rem; margin: 0 auto; padding: 32px 16px 48px; }
-  .sign { display: block; width: 48px; height: 48px; margin-bottom: 20px; }
-  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
-  p { margin: 0 0 12px; color: var(--t2); }
-  a { color: var(--accent); }
-</style>
+<link rel="apple-touch-icon" href="/icon-256.png">
+<meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1117" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=be5463a147">
 </head>
 <body>
-<main>
-  <img class="sign" src="/icon.svg" alt="" width="48" height="48">
-  <h1 data-t="title">Page not found</h1>
-  <p><a href="/" data-t="home">KepKep home page</a></p>
+<a class="skip" href="#main" data-en="Skip to content" data-ru="К содержанию">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru"><img src="/icon.svg" width="38" height="38" alt="">KepKep</a>
+  <nav aria-label="Site" data-label-en="Site" data-label-ru="Сайт"><a href="/features/" data-href-en="/features/" data-href-ru="/ru/features/" data-en="Features" data-ru="Возможности">Features</a></nav>
+  <button class="lang" type="button" data-switch hidden lang="ru" data-en="Русский" data-ru="English">Русский</button>
+</div></header>
+<main id="main" class="doc narrow lost">
+  <h1 data-en="Page not found" data-ru="Такой страницы нет">Page not found</h1>
+  <p><a class="btn" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru" data-en="KepKep home page" data-ru="На главную KepKep">KepKep home page</a></p>
 </main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-in">
+    <div><a class="brand" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru"><img src="/icon.svg" width="32" height="32" alt="">KepKep</a><p class="foot-say" data-en="An app for quick capture of tasks, notes and lists." data-ru="Приложение для быстрых записей: задач, заметок и списков.">An app for quick capture of tasks, notes and lists.</p></div>
+    <div><h2 data-en="App" data-ru="Приложение">App</h2><ul><li><a href="/features/" data-href-en="/features/" data-href-ru="/ru/features/" data-en="Features" data-ru="Возможности">Features</a></li></ul></div>
+    <div><h2 data-en="Contact" data-ru="Связь">Contact</h2><ul><li><a href="mailto:keptatodo@gmail.com" data-en="Write to the developer" data-ru="Написать разработчику">Write to the developer</a></li></ul></div>
+    <div><h2 data-en="Legal" data-ru="Документы">Legal</h2><ul><li><a href="/privacy/?lang=en#en" data-href-en="/privacy/?lang=en#en" data-href-ru="/privacy/?lang=ru#ru" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</a></li></ul></div>
+  </div>
+  <p class="foot-end">© 2026 KepKep. <span data-en="Google Play and Android are trademarks of Google LLC." data-ru="Google Play и Android — товарные знаки Google LLC.">Google Play and Android are trademarks of Google LLC.</span></p>
+</div></footer>
+<script src="/assets/chrome.js?v=6de144e813"></script>
 <script>
 (function () {
   "use strict";
-  var WORDS = {
-    en: { title: "Page not found", home: "KepKep home page" },
-    ru: { title: "Такой страницы нет", home: "На главную KepKep" }
-  };
-  var lang = (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-t]").forEach(function (node) {
-    node.textContent = WORDS[lang][node.getAttribute("data-t")];
-  });
+  // Слова страницы лежат в разметке на двух языках, как у шапки и подвала (метки меняет tools/site/pages.py). Язык:
+  // названный в адресе (?lang=), русская ветка сайта (/ru/…), выбранный прежде, язык браузера. Без сценария страница
+  // стоит по-английски, и её ссылки работают.
+  var chrome = window.KepKepChrome;
+  if (!chrome) return;
+  function show(lang) {
+    document.documentElement.lang = lang;
+    chrome.paint(lang);
+  }
+  chrome.onSwitch(show);
+  show(chrome.asked() || (/^\/ru(\/|$)/.test(location.pathname) ? "ru" : chrome.pick()));
 })();
 </script>
 </body>

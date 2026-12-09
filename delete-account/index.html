@@ -5,90 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>KepKep — удаление учётной записи</title>
-<style>
-  :root {
-    --bg: #f4f4f2; --card: #ffffff; --t1: #1d1d1b; --t2: #5d5d58; --line: #e3e3df;
-    --accent: #2f6f5e; --accent-fg: #ffffff; --danger: #b3261e; --danger-fg: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141413; --card: #1f1f1d; --t1: #ecece8; --t2: #a6a6a0; --line: #33332f;
-      --accent: #7cc4ae; --accent-fg: #0e1a16; --danger: #f2b8b5; --danger-fg: #3b0a08;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--t1);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 34rem; margin: 0 auto; padding: 32px 16px 48px; }
-  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
-  p { margin: 0 0 12px; color: var(--t2); }
-  p strong { color: var(--t1); }
-  .lang { margin-bottom: 20px; font-size: 0.9rem; }
-  .lang button { background: none; border: 0; padding: 4px 0; margin-right: 16px; color: var(--t2); cursor: pointer;
-    font: inherit; text-decoration: underline; }
-  .lang button[aria-pressed="true"] { color: var(--t1); text-decoration: none; font-weight: 600; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; margin: 20px 0; }
-  label { display: block; font-weight: 600; margin-bottom: 8px; }
-  input {
-    width: 100%; font: inherit; color: var(--t1); background: var(--bg); border: 1px solid var(--line);
-    border-radius: 10px; padding: 12px; margin-bottom: 12px;
-  }
-  input.code { font-size: 1.4rem; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  button.main, button.danger {
-    font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 12px 20px; min-height: 48px; cursor: pointer;
-  }
-  button.main { background: var(--accent); color: var(--accent-fg); }
-  button.danger { background: var(--danger); color: var(--danger-fg); }
-  button:disabled { opacity: 0.5; cursor: default; }
-  button.word { background: none; border: 0; color: var(--t2); font: inherit; padding: 12px 4px; cursor: pointer;
-    text-decoration: underline; }
-  .say { min-height: 1.5em; margin-top: 12px; color: var(--t1); }
-  .say.bad { color: var(--danger); }
-  [hidden] { display: none !important; }
-</style>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-256.png">
+<meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1117" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=be5463a147">
 </head>
 <body>
-<main>
-  <div class="lang" role="group" aria-label="Язык · Language">
-    <button type="button" data-lang="ru">Русский</button>
-    <button type="button" data-lang="en">English</button>
-  </div>
-
+<a class="skip" href="#main" data-en="Skip to content" data-ru="К содержанию">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru"><img src="/icon.svg" width="38" height="38" alt="">KepKep</a>
+  <nav aria-label="Site" data-label-en="Site" data-label-ru="Сайт"><a href="/features/" data-href-en="/features/" data-href-ru="/ru/features/" data-en="Features" data-ru="Возможности">Features</a></nav>
+  <button class="lang" type="button" data-switch hidden lang="ru" data-en="Русский" data-ru="English">Русский</button>
+</div></header>
+<main id="main" class="doc narrow">
   <h1 data-t="title"></h1>
-  <p data-t="lead"></p>
-  <p data-t="what"></p>
-  <p data-t="kept"></p>
+  <p class="quiet" data-t="lead"></p>
+  <p class="quiet" data-t="what"></p>
+  <p class="quiet" data-t="kept"></p>
 
-  <section class="card" id="mail-step">
+  <section class="panel" id="mail-step">
     <form id="mail-form" novalidate>
       <label for="mail" data-t="mailLabel"></label>
       <input id="mail" type="email" autocomplete="email" inputmode="email" required>
-      <div class="row"><button class="main" type="submit" id="mail-go" data-t="mailGo"></button></div>
+      <div class="acts"><button class="btn" type="submit" id="mail-go" data-t="mailGo"></button></div>
     </form>
   </section>
 
-  <section class="card" id="code-step" hidden>
+  <section class="panel" id="code-step" hidden>
     <form id="code-form" novalidate>
       <p data-t="sent"></p>
       <label for="code" data-t="codeLabel"></label>
-      <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+      <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}">
       <p><strong data-t="warn"></strong></p>
-      <div class="row">
-        <button class="danger" type="submit" id="code-go" data-t="codeGo" disabled></button>
+      <div class="acts">
+        <button class="btn danger" type="submit" id="code-go" data-t="codeGo" disabled></button>
         <button class="word" type="button" id="other" data-t="other"></button>
       </div>
     </form>
   </section>
 
-  <section class="card" id="done-step" hidden>
+  <section class="panel" id="done-step" hidden>
     <p><strong data-t="done"></strong></p>
   </section>
 
   <p class="say" id="say" role="status" aria-live="polite"></p>
 </main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-in">
+    <div><a class="brand" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru"><img src="/icon.svg" width="32" height="32" alt="">KepKep</a><p class="foot-say" data-en="An app for quick capture of tasks, notes and lists." data-ru="Приложение для быстрых записей: задач, заметок и списков.">An app for quick capture of tasks, notes and lists.</p></div>
+    <div><h2 data-en="App" data-ru="Приложение">App</h2><ul><li><a href="/features/" data-href-en="/features/" data-href-ru="/ru/features/" data-en="Features" data-ru="Возможности">Features</a></li></ul></div>
+    <div><h2 data-en="Contact" data-ru="Связь">Contact</h2><ul><li><a href="mailto:keptatodo@gmail.com" data-en="Write to the developer" data-ru="Написать разработчику">Write to the developer</a></li></ul></div>
+    <div><h2 data-en="Legal" data-ru="Документы">Legal</h2><ul><li><a href="/privacy/?lang=en#en" data-href-en="/privacy/?lang=en#en" data-href-ru="/privacy/?lang=ru#ru" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</a></li></ul></div>
+  </div>
+  <p class="foot-end">© 2026 KepKep. <span data-en="Google Play and Android are trademarks of Google LLC." data-ru="Google Play и Android — товарные знаки Google LLC.">Google Play and Android are trademarks of Google LLC.</span></p>
+</div></footer>
+<script src="/assets/chrome.js?v=6de144e813"></script>
 
 <script>
 (function () {
@@ -144,7 +117,11 @@
     }
   };
 
-  var lang = (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
+  // Шапка и подвал — сайта (метки меняет tools/site/pages.py), их слова ставит assets/chrome.js. Язык — названный в
+  // адресе (?lang=), выбранный прежде в шапке сайта, язык браузера; не загрузился сценарий сайта — язык браузера, и
+  // страница работает без шапки на своём языке.
+  var chrome = window.KepKepChrome;
+  var lang = chrome ? chrome.pick() : (navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
   var mail = "";
   // Токен, полученный за код. Повтор после потерянного ответа идёт с ним, а не с кодом: код уже потрачен, и повтор с ним
   // сказал бы «код не подошёл» об учётной записи, которая уже удалена (функция отвечает таким «удалено»).
@@ -157,9 +134,7 @@
     document.documentElement.lang = lang;
     document.title = t("title");
     document.querySelectorAll("[data-t]").forEach(function (node) { node.textContent = t(node.getAttribute("data-t")); });
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
-    });
+    if (chrome) chrome.paint(lang);
   }
 
   function say(name, bad) {
@@ -215,6 +190,8 @@
     });
   });
 
+  // Длину держит эта строка, а не maxlength у поля: тот обрезал бы вставленное ДО отсева, и код, вставленный из письма
+  // с пробелом или лишним знаком, терял бы последнюю цифру.
   $("code").addEventListener("input", function () {
     var digits = this.value.replace(/\D/g, "").slice(0, 6);
     if (digits !== this.value) this.value = digits;
@@ -261,9 +238,8 @@
     });
   });
 
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { lang = b.getAttribute("data-lang"); paint(); say(""); });
-  });
+  // Кнопка языка в шапке меняет слова на месте: набранная почта и шаг удаления остаются.
+  if (chrome) chrome.onSwitch(function (next) { lang = next; paint(); say(""); });
 
   paint();
   if (!READY) say("notSet", true);

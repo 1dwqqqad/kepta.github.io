@@ -7,48 +7,31 @@
 <link rel="canonical" href="https://kepkep.app{{ page.url }}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-256.png">
-<style>
-  :root { --bg: #f4f4f2; --card: #ffffff; --t1: #1d1d1b; --t2: #5d5d58; --line: #e3e3df; --accent: #2f6f5e; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #141413; --card: #1f1f1d; --t1: #ecece8; --t2: #a6a6a0; --line: #33332f; --accent: #7cc4ae; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--t1); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header, main { max-width: 42rem; margin: 0 auto; padding: 0 16px; }
-  header { padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
-  .home { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--t1); font-weight: 600;
-    text-decoration: none; }
-  .lang { font-size: 0.9rem; }
-  .lang button { background: none; border: 0; min-height: 48px; padding: 4px 0; margin-left: 16px; color: var(--t2);
-    cursor: pointer; font: inherit; text-decoration: underline; }
-  .lang button[aria-pressed="true"] { color: var(--t1); text-decoration: none; font-weight: 600; }
-  .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  [hidden] { display: none !important; }
-  .home img { width: 28px; height: 28px; }
-  .home:hover span, .home:focus-visible span { text-decoration: underline; }
-  main { padding-top: 16px; padding-bottom: 64px; overflow-wrap: break-word; }
-  h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; margin: 24px 0 16px; text-wrap: balance; }
-  h2 { font-size: 1.25rem; line-height: 1.3; margin: 36px 0 12px; }
-  h3 { font-size: 1.0625rem; line-height: 1.35; margin: 28px 0 8px; }
-  p, ul, ol { margin: 0 0 14px; }
-  ul, ol { padding-left: 1.4em; }
-  li { margin-bottom: 8px; }
-  li > p { margin-bottom: 8px; }
-  a { color: var(--accent); }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
-</style>
+<meta name="theme-color" content="#EBEBEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1117" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=be5463a147">
 </head>
 <body>
-<header>
-  <a class="home" href="/"><img src="/icon.svg" alt="" width="28" height="28"><span>KepKep</span></a>
-  <div class="lang" role="group" aria-label="Language · Язык" hidden>
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
-    <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
-  </div>
-</header>
-<main>
+<a class="skip" href="#main" data-en="Skip to content" data-ru="К содержанию">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru"><img src="/icon.svg" width="38" height="38" alt="">KepKep</a>
+  <nav aria-label="Site" data-label-en="Site" data-label-ru="Сайт"><a href="/features/" data-href-en="/features/" data-href-ru="/ru/features/" data-en="Features" data-ru="Возможности">Features</a></nav>
+  <button class="lang" type="button" data-switch hidden lang="ru" data-en="Русский" data-ru="English">Русский</button>
+</div></header>
+<main id="main" class="doc">
 {{ content }}
 </main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-in">
+    <div><a class="brand" href="/" data-href-en="/?lang=en" data-href-ru="/?lang=ru"><img src="/icon.svg" width="32" height="32" alt="">KepKep</a><p class="foot-say" data-en="An app for quick capture of tasks, notes and lists." data-ru="Приложение для быстрых записей: задач, заметок и списков.">An app for quick capture of tasks, notes and lists.</p></div>
+    <div><h2 data-en="App" data-ru="Приложение">App</h2><ul><li><a href="/features/" data-href-en="/features/" data-href-ru="/ru/features/" data-en="Features" data-ru="Возможности">Features</a></li></ul></div>
+    <div><h2 data-en="Contact" data-ru="Связь">Contact</h2><ul><li><a href="mailto:keptatodo@gmail.com" data-en="Write to the developer" data-ru="Написать разработчику">Write to the developer</a></li></ul></div>
+    <div><h2 data-en="Legal" data-ru="Документы">Legal</h2><ul><li><a href="/privacy/?lang=en#en" data-href-en="/privacy/?lang=en#en" data-href-ru="/privacy/?lang=ru#ru" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</a></li></ul></div>
+  </div>
+  <p class="foot-end">© 2026 KepKep. <span data-en="Google Play and Android are trademarks of Google LLC." data-ru="Google Play и Android — товарные знаки Google LLC.">Google Play and Android are trademarks of Google LLC.</span></p>
+</div></footer>
+<script src="/assets/chrome.js?v=6de144e813"></script>
 <script>
 (function () {
   "use strict";
@@ -56,7 +39,10 @@
   // и без сценария стоят обе — так её читают по адресу из Play Console. С запросом ?lang=ru или ?lang=en остаётся одна
   // половина: так страницу открывает приложение (на языке своих слов) и главная сайта. Якорь #en в адресе приложения —
   // запасной ход без сценария.
+  // Шапка и подвал — сайта (метки меняет tools/site/pages.py), их слова ставит assets/chrome.js; не загрузился он —
+  // половины работают и без него.
   var LANGS = ["ru", "en"];
+  var chrome = window.KepKepChrome;
   var main = document.querySelector("main");
   var heads = {};
   LANGS.forEach(function (code) {
@@ -64,7 +50,12 @@
     if (head && head.parentNode === main && head.tagName === "H1") heads[code] = head;
   });
   var asked = new URLSearchParams(location.search).get("lang");
-  if (LANGS.indexOf(asked) < 0 || !heads.ru || !heads.en) return;
+  if (LANGS.indexOf(asked) < 0 || !heads.ru || !heads.en) {
+    // Обе половины: шапка и подвал говорят на языке, выбранном прежде, или на языке браузера; кнопки языка нет —
+    // выбирать между половинами, стоящими рядом, нечего.
+    if (chrome) chrome.paint(chrome.pick());
+    return;
+  }
 
   // Половина — всё от своего заголовка до заголовка другой половины; черта между половинами и ссылка-якорь на другую
   // половину при одной половине не нужны.
@@ -81,8 +72,6 @@
     else if (at) parts[at].push(node);
   });
 
-  var group = document.querySelector(".lang");
-  var home = document.querySelector(".home");
   function show(lang) {
     LANGS.forEach(function (code) {
       parts[code].forEach(function (node) { node.hidden = code !== lang; });
@@ -90,20 +79,15 @@
     extra.forEach(function (node) { node.hidden = true; });
     document.documentElement.lang = lang;
     document.title = heads[lang].textContent;
-    home.setAttribute("href", "/?lang=" + lang);
-    group.querySelectorAll("button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
-    });
+    // Шапка и подвал — на языке половины; ссылка «KepKep» ведёт на главную с тем же языком.
+    if (chrome) chrome.paint(lang);
   }
-  group.querySelectorAll("button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var lang = b.getAttribute("data-lang");
-      show(lang);
-      history.replaceState(null, "", location.pathname + "?lang=" + lang);
-      window.scrollTo(0, 0);
-    });
+  // Кнопка языка в шапке меняет половину на месте и запрос в адресе.
+  if (chrome) chrome.onSwitch(function (lang) {
+    show(lang);
+    history.replaceState(null, "", location.pathname + "?lang=" + lang);
+    window.scrollTo(0, 0);
   });
-  group.hidden = false;
   show(asked);
   // Якорь своё отслужил: половина одна и начинается с верха страницы. С ним браузер поставил бы страницу на заголовок и
   // увёл бы шапку с выбором языка за верх окна — якорь снимается, страница встаёт к началу (и после загрузки тоже: к
